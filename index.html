@@ -29,6 +29,9 @@ h1,h2,h3{line-height:1.35;text-wrap:balance}
 h2{font-size:34px;font-weight:700}
 h3{font-size:24px;font-weight:700}
 .nb{white-space:nowrap}
+.seg p,.seg h3{word-break:keep-all;overflow-wrap:anywhere}.seg p{text-wrap:wrap}
+@media(max-width:759px){.how .path{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:0;max-width:340px;font-size:min(20px,4.5vw);white-space:nowrap}}
+@media(max-width:360px){.how .path{font-size:4.3vw}.how .path i{padding:0 2px}}
 section{padding:52px 0}
 .lead{color:var(--soft);margin-top:10px;max-width:34em}
 .card{background:var(--card);border-radius:24px;box-shadow:0 8px 28px rgba(120,72,40,.09)}
@@ -167,7 +170,7 @@ footer.w{padding-bottom:48px;color:var(--soft);font-size:19px}
   <div class="card course">
    <div class="row" data-end="2026-12-28T17:00+08:00"><div class="when">12/28 <small>（一）</small> 15:00</div><h3>五人小桌復盤｜方舟總圖</h3><p>15:00–17:00，限 5 人<br>報名點數：<b class="nb">10 點</b><br>台北市大安區敦化南路二段 <span class="nb">105 號 25 樓</span></p></div>
    <div class="row" data-end="2026-12-29T17:00+08:00"><div class="when">12/29 <small>（二）</small> 15:00</div><h3>五人小桌復盤</h3><p>15:00–17:00，限 5 人<br>報名點數：<b class="nb">10 點</b><br>台北市大安區敦化南路二段 <span class="nb">105 號 25 樓</span></p></div>
-   <div class="row" data-end="2027-01-08T22:00+08:00"><div class="when">1/8 <small>（五）</small> 19:00</div><h3>桃園下班復盤小聚會</h3><p>19:00–22:00，限 7 人<br>報名點數：<b class="nb">每人 1 點</b><br>茶自點 桃園統領旗艦店（統領廣場 7 樓）<br>店內每人低消一杯飲料或一份餐點</p></div>
+   <div class="row" data-end="2027-01-08T22:00+08:00"><div class="when">1/8 <small>（五）</small> 19:00</div><h3>桃園下班復盤小聚會</h3><p>19:00–22:00，限 7 人<br>報名點數：<b class="nb">每人 1 點</b><br>茶自點 桃園統領旗艦店<span class="nb">（統領廣場 7 樓）</span><br>店內每人低消一杯飲料或一份餐點</p></div>
    <div class="row" id="none" hidden><h3>下一批課程準備中</h3><p>最新場次請看方舟 App 的活動行事曆。</p></div>
    <div class="how"><b>怎麼報名</b><div class="path"><span class="nb">方舟 App</span><i>→</i><span class="nb">活動中心</span><i>→</i><span class="nb">活動行事曆</span></div></div>
   </div>
@@ -177,18 +180,18 @@ footer.w{padding-bottom:48px;color:var(--soft);font-size:19px}
   <h2>平常跟我學什麼</h2>
   <p class="lead">看看有沒有你想了解的。</p>
   <ul class="card learn">
-   <li><h3>國際情勢與產業研究</h3><p>看懂新聞背後的原因，以及企業如何獲利。</p></li>
+   <li><h3>國際情勢與產業研究</h3><p>看懂新聞背後的原因，<span class="nb">以及企業如何獲利。</span></p></li>
    <li><h3>美股 100 美累積與輪動</h3><p>理解資金配置、調節和風控紀律。</p></li>
-   <li><h3>庫存整理與修剪枯枝</h3><p>練習檢視手上的部位，調節與重新配置。</p></li>
-   <li><h3>ETF 與領息計畫</h3><p>看懂共同持股、實際股息入帳和現金流安排。</p></li>
-   <li><h3>實體小桌復盤</h3><p>帶著自己遇到的問題，一起討論方舟怎麼用。</p></li>
+   <li><h3>庫存整理與修剪枯枝</h3><p>練習檢視手上的部位，<span class="nb">調節與重新配置。</span></p></li>
+   <li><h3>ETF 與領息計畫</h3><p>看懂共同持股、<span class="nb">實際股息入帳</span><span class="nb">和現金流安排。</span></p></li>
+   <li><h3>實體小桌復盤</h3><p>帶著自己遇到的問題，<span class="nb">一起討論方舟怎麼用。</span></p></li>
   </ul>
   <h3 class="sub">四個基本功</h3>
   <p class="lead">每次復盤都會用到。</p>
   <div class="teach">
    <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><path d="M22 16v38a6 6 0 0 0 6 6h20a6 6 0 0 0 6-6V16" fill="#fff" stroke="#3E2A20" stroke-width="3.5" stroke-linecap="round"/><path d="M24 38q7-5 14 0t14 0v16a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="#C46A3D"/><path d="M18 27h40" stroke="#9C4B24" stroke-width="3.5" stroke-dasharray="6 5"/></svg><div><h3>風控水位</h3><p>像開車保持車距，持股離上限留一段安全距離。</p></div></div>
    <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><g stroke="#3E2A20" stroke-width="3"><rect x="14" y="20" width="14" height="40" rx="3" fill="#fff"/><rect x="31" y="32" width="14" height="28" rx="3" fill="#E9B08E"/><rect x="48" y="44" width="14" height="16" rx="3" fill="#C46A3D"/></g></svg><div><h3>位階股數</h3><p>看位階決定今天布局幾股，位階高就少一點，不憑感覺。</p></div></div>
-   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><g fill="#C46A3D" stroke="#3E2A20" stroke-width="3"><ellipse cx="38" cy="55" rx="19" ry="7"/><ellipse cx="38" cy="45" rx="19" ry="7" fill="#E9B08E"/><ellipse cx="38" cy="35" rx="19" ry="7"/><ellipse cx="38" cy="25" rx="19" ry="7" fill="#fff"/></g></svg><div><h3>100 美輪動<span class="nb">與累積</span></h3><p>每次布局 100 美元，小份小份累積；升溫了就調節，再換到下一個機會。</p></div></div>
+   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><g fill="#C46A3D" stroke="#3E2A20" stroke-width="3"><ellipse cx="38" cy="55" rx="19" ry="7"/><ellipse cx="38" cy="45" rx="19" ry="7" fill="#E9B08E"/><ellipse cx="38" cy="35" rx="19" ry="7"/><ellipse cx="38" cy="25" rx="19" ry="7" fill="#fff"/></g></svg><div><h3><span class="nb">100 美輪動</span><span class="nb">與累積</span></h3><p>每次布局 <span class="nb">100 美元，</span>小份小份累積；升溫了就調節，再換到下一個機會。</p></div></div>
    <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><path d="M38 63V20M38 46 22 34M38 36l15-11" stroke="#3E2A20" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#7E9A5B"><ellipse cx="38" cy="17" rx="7" ry="9"/><ellipse cx="56" cy="22" rx="9" ry="7"/></g><path d="M14 27l12 12M26 27 14 39" stroke="#C46A3D" stroke-width="4.5" stroke-linecap="round"/></svg><div><h3>修剪枯枝</h3><p>把庫存放在一起比，表現落後的先調節，讓整體更健康。</p></div></div>
   </div>
  </section>
@@ -236,6 +239,16 @@ footer.w{padding-bottom:48px;color:var(--soft);font-size:19px}
 </main>
 <footer class="w">內容為學習交流，不是投資建議。投資有風險，請依自己的狀況決定。</footer>
 <script>
+// 讓中文只在詞與詞之間換行，不把一個詞拆成兩行
+(function(){if(!window.Intl||!Intl.Segmenter)return;
+ var sg=new Intl.Segmenter('zh-Hant',{granularity:'word'}),W=/一步一步|擺渡人|供應鏈|價值區|研究線索|咖啡廳|找我|重新配置|共同持股|世界樹|小份小份|不憑感覺|解放雙手|國際情勢|活動行事曆|雷達站|旗艦店|放在一起|幾股|輪動|風控|更快|陪大家|方舟戰法|方舟總圖|填好後|離上限|喝咖啡|還說|少一點|安全距離/g;
+ document.querySelectorAll('main p,main h3').forEach(function(p){
+  var w=document.createTreeWalker(p,4),a=[],x;while(x=w.nextNode())if(!x.parentNode.closest('.nb'))a.push(x);
+  a.forEach(function(t){var s=t.data,no={},m;W.lastIndex=0;while(m=W.exec(s))for(var i=1;i<m[0].length;i++)no[m.index+i]=1;
+   var f=document.createDocumentFragment(),last=0;
+   Array.from(sg.segment(s)).forEach(function(g){var k=g.index;if(k&&!no[k]&&/[\u4e00-\u9fff]/.test(s[k])&&/[\u4e00-\u9fff]/.test(s[k-1])&&!/[的了嗎吧]/.test(s[k])){f.append(s.slice(last,k),document.createElement('wbr'));last=k}});
+   f.append(s.slice(last));t.replaceWith(f)})});
+ document.documentElement.classList.add('seg')})();
 // 課程結束後自動收起；全部結束時改顯示「準備中」
 (function(){var r=document.querySelectorAll('[data-end]'),n=0;r.forEach(function(e){if(Date.now()>Date.parse(e.dataset.end))e.hidden=true;else n++});if(!n)document.getElementById('none').hidden=false})();
 var b=document.getElementById('copy'),t;
