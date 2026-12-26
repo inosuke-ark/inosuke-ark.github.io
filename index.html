@@ -246,7 +246,7 @@ footer.w{padding-bottom:48px;color:var(--soft);font-size:19px}
   var w=document.createTreeWalker(p,4),a=[],x;while(x=w.nextNode())if(!x.parentNode.closest('.nb'))a.push(x);
   a.forEach(function(t){var s=t.data,no={},m;W.lastIndex=0;while(m=W.exec(s))for(var i=1;i<m[0].length;i++)no[m.index+i]=1;
    var f=document.createDocumentFragment(),last=0;
-   Array.from(sg.segment(s)).forEach(function(g){var k=g.index;if(k&&!no[k]&&/[\u4e00-\u9fff]/.test(s[k])&&/[\u4e00-\u9fff]/.test(s[k-1])&&!/[的了嗎吧]/.test(s[k])){f.append(s.slice(last,k),document.createElement('wbr'));last=k}});
+   Array.from(sg.segment(s)).forEach(function(g){var k=g.index;if(k>1&&!no[k]&&!/[，、。：；？！]/.test(s[k-2])&&/[\u4e00-\u9fff]/.test(s[k])&&/[\u4e00-\u9fff]/.test(s[k-1])&&!/[的了嗎吧]/.test(s[k])){f.append(s.slice(last,k),document.createElement('wbr'));last=k}});
    f.append(s.slice(last));t.replaceWith(f)})});
  document.documentElement.classList.add('seg')})();
 // 課程結束後自動收起；全部結束時改顯示「準備中」
