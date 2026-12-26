@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟我一起學方舟｜伊之助</title>
+<meta name="description" content="伊之助｜一隻豬。小桌復盤、四個基本功，和我用 AI 做的作品。">
+<meta property="og:title" content="跟我一起學方舟">
+<meta property="og:description" content="看懂自己的庫存，一步一步來。">
+<meta name="theme-color" content="#FAF3E8">
+<style>
+:root{--bg:#FAF3E8;--card:#fff;--clay:#C46A3D;--clay-d:#9C4B24;--tint:#F6E1D1;--ink:#3E2A20;--soft:#6B5346;--line:#EADCCB}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.8 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3,p{margin:0}
+p{text-wrap:pretty}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h2{font-size:34px;font-weight:700}
+h3{font-size:24px;font-weight:700}
+.nb{white-space:nowrap}
+section{padding:52px 0}
+.lead{color:var(--soft);margin-top:10px;max-width:34em}
+.card{background:var(--card);border-radius:24px;box-shadow:0 8px 28px rgba(120,72,40,.09)}
+a{color:var(--clay-d)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 28px;border-radius:18px;border:2px solid var(--clay);background:var(--clay);color:#fff;font-family:inherit;font-weight:700;font-size:21px;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--clay-d)}
+.btn.line{background:transparent;color:var(--clay-d)}
+.act .btn{flex:1 1 0;padding:10px 8px;white-space:nowrap;max-width:220px}
+.btn.line:hover{background:var(--tint)}
+
+.top{padding-top:24px}
+.logo{display:block;height:30px;width:auto}
+
+.hero{display:grid;gap:30px;padding:36px 0 44px}
+h1{font-size:clamp(42px,11.6vw,72px);font-weight:800;letter-spacing:.01em;line-height:1.2}
+.who{font-size:23px;font-weight:700;color:var(--clay-d);margin-top:14px}
+.hero .lead{font-size:21px;color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.pic{overflow:hidden;border-radius:28px;aspect-ratio:1/1}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05)}
+.hero .pic{max-width:440px;width:100%;margin:0 auto}
+
+.course{margin-top:26px;overflow:hidden}
+.row{display:grid;gap:6px;padding:26px 24px;border-bottom:1px solid var(--line)}
+.when{font-size:27px;font-weight:800;color:var(--clay);white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
+.when small{font-size:20px;font-weight:700}
+.row p{color:var(--soft);font-size:19px;line-height:1.7}
+.how{padding:24px;background:var(--tint)}
+.how b{display:block;margin-bottom:4px}
+.path{font-size:21px;font-weight:700;line-height:1.7}
+.path i{font-style:normal;color:var(--clay-d);padding:0 4px}
+
+.teach{display:grid;gap:18px;margin-top:26px}
+.teach .card{padding:26px 24px;display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start}
+.teach svg{width:76px;height:76px;display:block}
+.teach p{margin-top:6px}
+
+.works{display:grid;gap:22px;margin-top:26px}
+.works .card{overflow:hidden}
+.works img{display:block;width:100%;height:auto;aspect-ratio:776/636;object-fit:cover}
+.works .card div{padding:22px 24px 26px}
+.works p{margin-top:6px}
+.works video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#060D12}
+.works .len{color:var(--soft);font-size:19px}
+
+.code{margin-top:26px;padding:28px 24px;text-align:center}
+.code output{display:block;font-size:52px;font-weight:800;letter-spacing:.08em;line-height:1.3;color:var(--clay);user-select:all}
+.code .btn{width:100%;max-width:340px;margin-top:10px}
+.sop{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+.sop li{padding:24px 20px 20px;display:flex;flex-direction:column}
+.sop p{color:var(--soft);margin:4px 0 16px}
+.sop div{margin-top:auto;display:grid;gap:8px}
+.sop img{display:block;width:100%;height:auto;border-radius:12px}
+
+.sub{font-size:28px;margin-top:44px}
+.story{margin-top:26px;padding:28px 24px}
+.story img{width:120px;height:120px;border-radius:50%;display:block;margin-bottom:18px}
+.story p{margin-top:14px}
+.learn{list-style:none;margin:26px 0 0;padding:0}
+.learn li{padding:22px 24px}
+.learn li+li{border-top:1px solid var(--line)}
+.learn p{color:var(--soft);margin-top:2px}
+.more{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+.more li{padding:20px;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start}
+.more img{width:92px;height:92px;border-radius:16px;display:block}
+.more p{margin-top:4px}
+.dev{display:inline-block;margin-top:6px;padding:1px 14px;border-radius:99px;background:var(--tint);color:var(--clay-d);font-size:18px;font-weight:700}
+.voice{display:grid;gap:18px;margin-top:26px}
+.voice .card{padding:26px 24px}
+.voice p{margin-top:8px}
+
+.end{display:grid;overflow:hidden;background:var(--clay);color:#fff}
+.end .txt{padding:38px 26px;align-self:center}
+.end h2{color:#fff}
+.end p{font-weight:500;font-size:24px;margin-top:14px}
+.end .pic{border-radius:0;aspect-ratio:4/3}
+footer.w{padding-bottom:48px;color:var(--soft);font-size:19px}
+
+@media(min-width:800px){
+ section{padding:68px 0} h2{font-size:42px}
+ .hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding:44px 0 60px}
+ .row{grid-template-columns:280px 1fr;column-gap:28px;padding:28px 36px;align-items:baseline}
+ .row p{grid-column:2}
+ .how{padding:26px 36px}
+ .teach{grid-template-columns:1fr 1fr;gap:22px}.teach .card{padding:32px 30px}
+ .works{grid-template-columns:1fr 1fr}.works .card div{padding:26px 30px 30px}.works .wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .code{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center;text-align:left;padding:28px 36px}
+ .code .btn{width:240px;margin:0}
+ .sop{grid-template-columns:repeat(3,1fr)}
+ .sub{font-size:32px;margin-top:56px}
+ .story{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:40px 44px}.story img{width:200px;height:200px}
+ .learn li{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:baseline;padding:22px 36px}
+ .more{grid-template-columns:repeat(3,1fr)}.more li{grid-template-columns:1fr;padding:26px}.more img{width:110px;height:110px}
+ .voice{grid-template-columns:1fr 1fr}.voice .card{padding:32px 30px}
+ .end{grid-template-columns:1.1fr .9fr}.end .txt{padding:48px 44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w top">
+ <img class="logo" src="img/logo.png" width="281" height="55" alt="ARK 方舟運算">
+</header>
+
+<main class="w">
+ <div class="hero">
+  <div>
+   <h1><span class="nb">跟我一起</span><span class="nb">學方舟</span></h1>
+   <p class="who">伊之助｜一隻豬</p>
+   <p class="lead">我是方舟擺渡人，陪你看懂自己的庫存，<span class="nb">一步一步</span>把<span class="nb">布局和調節</span>做穩。</p>
+   <div class="act"><a class="btn" href="#course">看近期課程</a><a class="btn line" href="#join">跟我學三步</a></div>
+  </div>
+  <div class="pic"><img src="img/inosuke.jpg" width="621" height="621" alt="伊之助在小桌課上比著手勢講解的插畫"></div>
+ </div>
+
+ <section id="story">
+  <h2>我的故事</h2>
+  <div class="card story">
+   <img src="img/avatar.jpg" width="330" height="330" alt="伊之助頭像">
+   <div>
+    <h3>從電腦研發工程師，到陪大家看懂市場的擺渡人</h3>
+    <p>以前我是筆記型電腦研發工程師，習慣把複雜的問題一步一步拆解，找出背後的原因。</p>
+    <p>來到方舟之後，我把這樣的思考方式用在投資研究上：從國際情勢、產業供應鏈，到企業如何賺錢，再回到方舟的價值區、風控與庫存管理。</p>
+    <p>我也喜歡用 AI 把複雜的資訊做成有趣、直覺的工具，讓大家更容易看懂市場。每天邊做邊學，再把自己的經驗分享給大家。</p>
+    <p><b>有空來方舟咖啡廳找我喝咖啡、聊聊市場吧！</b></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="course">
+  <h2>近期課程</h2>
+  <p class="lead">人少，才有時間看每個人的狀況。</p>
+  <div class="card course">
+   <div class="row" data-end="2026-12-28T17:00+08:00"><div class="when">12/28 <small>（一）</small> 15:00</div><h3>五人小桌復盤｜方舟總圖</h3><p>15:00–17:00，限 5 人<br>報名點數：<b class="nb">10 點</b><br>台北市大安區敦化南路二段 <span class="nb">105 號 25 樓</span></p></div>
+   <div class="row" data-end="2026-12-29T17:00+08:00"><div class="when">12/29 <small>（二）</small> 15:00</div><h3>五人小桌復盤</h3><p>15:00–17:00，限 5 人<br>報名點數：<b class="nb">10 點</b><br>台北市大安區敦化南路二段 <span class="nb">105 號 25 樓</span></p></div>
+   <div class="row" data-end="2027-01-08T22:00+08:00"><div class="when">1/8 <small>（五）</small> 19:00</div><h3>桃園下班復盤小聚會</h3><p>19:00–22:00，限 7 人<br>報名點數：<b class="nb">每人 1 點</b><br>茶自點 桃園統領旗艦店（統領廣場 7 樓）<br>店內每人低消一杯飲料或一份餐點</p></div>
+   <div class="row" id="none" hidden><h3>下一批課程準備中</h3><p>最新場次請看方舟 App 的活動行事曆。</p></div>
+   <div class="how"><b>怎麼報名</b><div class="path"><span class="nb">方舟 App</span><i>→</i><span class="nb">活動中心</span><i>→</i><span class="nb">活動行事曆</span></div></div>
+  </div>
+ </section>
+
+ <section id="teach">
+  <h2>平常跟我學什麼</h2>
+  <p class="lead">看看有沒有你想了解的。</p>
+  <ul class="card learn">
+   <li><h3>國際情勢與產業研究</h3><p>看懂新聞背後的原因，以及企業如何賺錢。</p></li>
+   <li><h3>美股 100 美累積與輪動</h3><p>理解資金配置、調節和風控紀律。</p></li>
+   <li><h3>庫存整理與修剪枯枝</h3><p>練習檢視手上的部位，調節與重新配置。</p></li>
+   <li><h3>ETF 與領息計畫</h3><p>看懂共同持股、實際股息入帳和現金流安排。</p></li>
+   <li><h3>實體小桌復盤</h3><p>帶著自己遇到的問題，一起討論方舟怎麼用。</p></li>
+  </ul>
+  <h3 class="sub">四個基本功</h3>
+  <p class="lead">每次復盤都會用到。</p>
+  <div class="teach">
+   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><path d="M22 16v38a6 6 0 0 0 6 6h20a6 6 0 0 0 6-6V16" fill="#fff" stroke="#3E2A20" stroke-width="3.5" stroke-linecap="round"/><path d="M24 38q7-5 14 0t14 0v16a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="#C46A3D"/><path d="M18 27h40" stroke="#9C4B24" stroke-width="3.5" stroke-dasharray="6 5"/></svg><div><h3>風控水位</h3><p>像開車保持車距，持股離上限留一段安全距離。</p></div></div>
+   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><g stroke="#3E2A20" stroke-width="3"><rect x="14" y="20" width="14" height="40" rx="3" fill="#fff"/><rect x="31" y="32" width="14" height="28" rx="3" fill="#E9B08E"/><rect x="48" y="44" width="14" height="16" rx="3" fill="#C46A3D"/></g></svg><div><h3>位階股數</h3><p>看位階決定今天布局幾股，位階高就少一點，不憑感覺。</p></div></div>
+   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><g fill="#C46A3D" stroke="#3E2A20" stroke-width="3"><ellipse cx="38" cy="55" rx="19" ry="7"/><ellipse cx="38" cy="45" rx="19" ry="7" fill="#E9B08E"/><ellipse cx="38" cy="35" rx="19" ry="7"/><ellipse cx="38" cy="25" rx="19" ry="7" fill="#fff"/></g></svg><div><h3><span class="nb">100 美累積法</span></h3><p>每次布局 100 美元，小份小份累積，節奏比較好掌握。</p></div></div>
+   <div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="20" fill="#F6E1D1"/><path d="M38 63V20M38 46 22 34M38 36l15-11" stroke="#3E2A20" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#7E9A5B"><ellipse cx="38" cy="17" rx="7" ry="9"/><ellipse cx="56" cy="22" rx="9" ry="7"/></g><path d="M14 27l12 12M26 27 14 39" stroke="#C46A3D" stroke-width="4.5" stroke-linecap="round"/></svg><div><h3>修剪枯枝</h3><p>把庫存放在一起比，表現落後的先調節，讓整體更健康。</p></div></div>
+  </div>
+ </section>
+
+ <section id="ai">
+  <h2>我的 AI 作品</h2>
+  <p class="lead">這些都是我用 AI 做出來的，<span class="nb">點影片就能看。</span></p>
+  <div class="works">
+   <div class="card"><video src="video/work-globe.mp4" poster="img/poster-globe.jpg" width="720" height="1280" controls controlslist="nodownload" playsinline preload="none" aria-label="全球情勢地球操作影片"></video><div><h3>全球情勢 3D 地球</h3><p>把全球的經濟、科技與產業事件放到一顆可以探索的地球上，看事件怎麼發展、影響哪些產業、接下來觀察什麼。</p><p class="len">影片 1 分 6 秒，有配樂</p></div></div>
+   <div class="card"><video src="video/work-tree.mp4" poster="img/poster-tree.jpg" width="720" height="1280" controls controlslist="nodownload" playsinline preload="none" aria-label="世界樹操作影片"></video><div><h3>ETF 共同持股世界樹</h3><p>布局了好幾檔 ETF，真的有分散嗎？從一棵會生長的樹，看共同持股、產業集中程度和方舟價值區的研究線索。</p><p class="len">影片 1 分 20 秒，有配樂</p></div></div>
+   <div class="card wide"><img src="img/work-radar.jpg" width="776" height="636" loading="lazy" alt="台美股雷達站畫面：標題、資料日期與台股美股切換"><div><h3>台美股雷達站</h3><p>把台股、美股的市場資訊與產業動向放在一起，更快掌握市場變化。</p></div></div>
+  </div>
+  <h3 class="sub">更多作品</h3>
+  <ul class="more">
+   <li class="card"><img src="img/more-qa.jpg" width="480" height="480" loading="lazy" alt="匿名提問艙封面"><div><h3>匿名提問艙</h3><p>整理大家在布局、調節、庫存管理和方舟使用上的問題，有相同疑問的朋友也能參考。</p></div></li>
+   <li class="card"><img src="img/more-island.jpg" width="480" height="480" loading="lazy" alt="方舟之嶼的像素風小島"><div><h3>方舟之嶼</h3><span class="dev">開發中</span><p>把遊戲、美術和 AI 放在一起的互動創作。</p></div></li>
+   <li class="card"><img src="img/more-pig.jpg" width="480" height="480" loading="lazy" alt="豬梯星系裡有小豬臉的星球"><div><h3>豬梯星系</h3><span class="dev">開發中</span><p>養一顆自己的星球，邊玩邊認識方舟戰法。</p></div></li>
+  </ul>
+ </section>
+
+ <section id="voice">
+  <h2>來自夥伴的回饋</h2>
+  <p class="lead">最近有夥伴說，喜歡晚間的國際情勢分享。下面兩則由我轉述，不公開姓名。</p>
+  <div class="voice">
+   <div class="card"><h3>住在海外的夥伴</h3><p>聖誕節特地傳來祝福，謝謝我的分享。還說春天回台灣時，想來學習「解放雙手」。</p></div>
+   <div class="card"><h3>來實體復盤的夥伴</h3><p>和我討論庫存整理，也聊到怎麼用 AI 創作。後來自己做出一個作品，整合了台灣民生與社會資訊。</p></div>
+  </div>
+ </section>
+
+ <section id="join">
+  <h2>跟我學三步</h2>
+  <p class="lead">先填好序號，再完成訂閱。</p>
+  <div class="card code"><div>我的擺渡人序號</div><output id="code">J00010</output><button class="btn" id="copy" type="button" aria-live="polite">複製序號</button></div>
+  <ol class="sop">
+   <li class="card"><h3>① 點「設定」</h3><p>「設定」在 App 右下角，再點「方舟擺渡人計畫」。</p><div><img src="img/sop-1a.jpg" width="540" height="84" loading="lazy" alt="方舟 App 底部選單，紅框標示最右邊的設定"><img src="img/sop-1b.jpg" width="540" height="222" loading="lazy" alt="設定頁選單，紅框標示方舟擺渡人計畫"></div></li>
+   <li class="card"><h3>② 輸入 J00010</h3><p>在紅框的欄位，貼上剛剛複製的序號。</p><div><img src="img/sop-2.jpg" width="540" height="280" loading="lazy" alt="輸入擺渡人序號的畫面，紅框標示輸入欄位"></div></li>
+   <li class="card"><h3>③ 按「送出」</h3><p>送出前看清楚。第一次填好後，<span class="nb">每月僅可更換一次。</span></p><div><img src="img/sop-3.jpg" width="540" height="282" loading="lazy" alt="欄位已填入 J00010，紅框標示送出按鈕"></div></li>
+  </ol>
+ </section>
+
+ <section>
+  <div class="card end"><div class="txt"><h2><span class="nb">想聊聊</span><span class="nb">自己的狀況？</span></h2><p>私訊我『健檢』就好，<span class="nb">我們一起看庫存。</span></p></div><div class="pic"><img src="img/class.jpg" width="621" height="621" loading="lazy" alt="伊之助和兩位學員圍坐復盤的插畫"></div></div>
+ </section>
+</main>
+<footer class="w">內容為學習交流，不是投資建議。投資有風險，請依自己的狀況決定。</footer>
+<script>
+// 課程結束後自動收起；全部結束時改顯示「準備中」
+(function(){var r=document.querySelectorAll('[data-end]'),n=0;r.forEach(function(e){if(Date.now()>Date.parse(e.dataset.end))e.hidden=true;else n++});if(!n)document.getElementById('none').hidden=false})();
+var b=document.getElementById('copy'),t;
+b.onclick=async function(){var ok=false,c='J00010';
+ try{await navigator.clipboard.writeText(c);ok=true}catch(e){var a=document.createElement('textarea');a.value=c;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove();b.focus()}
+ b.textContent=ok?'已複製 J00010':'請長按序號複製';clearTimeout(t);t=setTimeout(function(){b.textContent='複製序號'},3000)};
+</script>
+</body>
+</html>
